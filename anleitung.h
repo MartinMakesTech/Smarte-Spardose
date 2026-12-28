@@ -8,16 +8,20 @@ Smarte Spardose Pro – Projektbeschreibung & Bedienungsanleitung
 Die Smarte Spardose Pro ist eine intelligente, vollständig lokal im Heimnetz arbeitende Spardose auf Basis eines Wemos D1 Mini (ESP8266) und eines programmierbaren elektronischen Münzprüfers. Eingeworfene Euro-Münzen (10 ct, 20 ct, 50 ct, 1 €, 2 €) sowie im Web-Dashboard verbuchte Geldscheine (5 €, 10 €, 20 €, 50 €) werden automatisch gezählt und dauerhaft im internen Speicher (EEPROM) gesichert – selbst bei einem Stromausfall bleiben Kontostand, Stückzahlen, PIN-Code, Spar-Serie und Historie erhalten.
 
 Highlights & Ausstattung
-• Zero-Code-Inbetriebnahme (Web-Setup-Assistent): Nach dem Flashen sind keinerlei Änderungen am Quellcode nötig – nach der WLAN-Verbindung startet automatisch ein geführter Einrichtungs-Assistent im Browser (http://spardose.local) zur Festlegung von Passwort, Sparziel, Schubladen-PIN, optionalem Startbetrag und Push-Kanal.
-• Lokale Bedienung (8 Menüseiten): Kontrastreiches 1,3-Zoll-OLED-Display (SH1106) mit Drehgeber (Rotary Encoder), zufälligen Startbildschirmen (bootscreen.h), direkter PIN-Entriegelung der Schublade, vollständiger Münz- & Schein-Statistik, direkter Umschaltung zwischen 3 Spar-Töpfen, interaktivem Spar-Spiel („Daily Quest“) und akustischem Feedback über einen Piezo-Buzzer inklusive Jackpot-Melodien (Super Mario / Tetris bei 2-Euro-Münzen).
-• Smartes Web-Dashboard (http://spardose.local): Live-Datum & Uhrzeit, Live-Kontostand, Fortschrittsbalken, automatische Sparziel-Prognose, Spar-Serie („Daily Streak“) in Tagen, Monats-Sparziel samt 6-Monats-Balkendiagramm, 3 benannte Spar-Töpfe (Unterkonten) mit Fokus- oder prozentualem Split-Modus samt Topf-Umbuchung, prozentualer Schubladen-Füllstand, Münz- und Schein-Übersicht, elektronische Schubladen-Entriegelung, PIN-Änderung, Wechselgeld-Rechner & Topf-Entnahme-Funktion, Historie der letzten 10 Buchungen (Einwürfe & Entnahmen), CSV-/Excel-Export, JSON-Backup & Restore sowie passwortgeschützte Einstellungen.
-• Flexible Push-Mitteilungen (ntfy.sh oder eigener ntfy-Server): Sofortige Benachrichtigung bei jedem Münz- und Schein-Einwurf, beim Knacken von Meilensteinen (10 € bis 500 €) und des Sparziels, bei 2-Euro-Jackpots, ab 90 % Schubladen-Füllstand, beim Entriegeln, bei Einstellungs-/Passwort-Änderungen sowie nach 7 Tagen ohne Einwurf (Spar-Reminder).
+• Zero-Code-Inbetriebnahme (Web-Setup-Assistent): Nach dem Flashen sind keinerlei Änderungen am Quellcode nötig – nach der WLAN-Verbindung startet automatisch ein geführter Einrichtungs-Assistent im Browser (http://spardose.local) zur Festlegung von Passwort, Sparziel, Tresor-PIN, optionalem Startbetrag und Push-Kanal.
+• Lokale Bedienung (8 Menüseiten): Kontrastreiches 1,3-Zoll-OLED-Display (SH1106) mit Drehgeber (Rotary Encoder), zufälligen Startbildschirmen (bootscreen.h), direkter PIN-Entriegelung der Tresor-Klappe, vollständiger Münz- & Schein-Statistik, direkter Umschaltung zwischen 3 Spar-Töpfen, interaktivem Spar-Spiel („Daily Quest“) und akustischem Feedback über einen Piezo-Buzzer inklusive Jackpot-Melodien (Super Mario / Tetris bei 2-Euro-Münzen).
+• Modernes 3-Tab-Web-Dashboard (http://spardose.local):
+  - Hauptkarte (immer sichtbar): Live-Datum & Uhrzeit, pulsierender Status-Indikator (BEREIT / TRESOR OFFEN / TRESOR FAST VOLL), Live-Kontostand, Gesamt-Fortschrittsbalken, prozentualer Tresor-Füllstand, automatische Sparziel-Prognose und Spar-Serie („Daily Streak“) in Tagen.
+  - Tab „Übersicht“: 3 benannte Spar-Töpfe (Unterkonten) mit 1-Klick-Auswahl, Schein-Einwurf (+ 5 € bis + 50 €) und Historie der letzten 10 Buchungen.
+  - Tab „Statistik“: Monats-Sparziel samt 6-Monats-Balkendiagramm, Münz-Übersicht (10 ct bis 2 €) sowie CSV-/Excel-Export.
+  - Tab „Einstellungen“ (passwortgeschützt): Kontostand setzen, Monatsziel, Töpfe & Auto-Split-Modus, Topf-Umbuchung, Wechselgeld-Rechner & Entnahme, PIN-Änderung, ntfy-Push, Nachtruhe, NTP-Server, Bedienung & 10-Sekunden-Tresor-Entriegelung mit Live-Countdown, JSON-Backup & Restore sowie Browser-Firmware-Update (.bin).
+• Flexible Push-Mitteilungen (ntfy.sh oder eigener ntfy-Server): Sofortige Benachrichtigung bei jedem Münz- und Schein-Einwurf, beim Knacken von Meilensteinen (10 € bis 500 €) und des Sparziels, bei 2-Euro-Jackpots, ab 90 % Tresor-Füllstand, beim Entriegeln, bei Einstellungs-/Passwort-Änderungen sowie nach 7 Tagen ohne Einwurf (Spar-Reminder).
 • WLAN & kabellose Updates (OTA & Web-Updater): Integrierter WiFiManager (WLAN: Spardose-Setup / IP: http://192.168.4.1), automatische Uhrzeit-Synchronisation (NTP) inklusive Nachtruhe (Standard: 22:00–07:00 Uhr) sowie kabellose Firmware-Updates sowohl direkt aus der Arduino IDE (ArduinoOTA) als auch per .bin-Upload direkt im Web-Dashboard.
 
 2. Inbetriebnahme & Erste Einrichtung
 
 Schritt 1: Firmware flashen & WLAN verbinden (WiFiManager)
-1. Flashe den Sketch ohne vorherige Code-Anpassung auf deinen Wemos D1 Mini (ESP8266) – ziehe dabei die TX-Leitung des Servos kurz ab.
+1. Flashe den Sketch ohne vorherige Code-Anpassung auf deinen Wemos D1 Mini (ESP8266) – ziehe dabei die RX/TX-Leitungen (Ultraschall-Echo & Servo) während des USB-Uploads kurz ab.
 2. Nach dem Start öffnet das Gerät automatisch für 3 Minuten (180 Sekunden) den WLAN-Hotspot „Spardose-Setup“.
 3. Verbinde dich mit deinem Smartphone oder PC mit „Spardose-Setup“ (ohne Passwort), öffne im Browser http://192.168.4.1, tippe auf „Configure WiFi“, wähle dein 2,4-GHz-Heimnetz aus, gib das WLAN-Passwort ein und bestätige mit „Save“.
 
@@ -26,7 +30,7 @@ Schritt 2: Ersteinrichtung im Browser (Setup-Assistent)
 2. Öffne http://spardose.local im Browser – es erscheint automatisch der Einrichtungs-Assistent:
    • Lege dein persönliches Admin- & OTA-Passwort fest (mindestens 4 Zeichen).
    • Bestimme dein Sparziel in Euro (Standard: 100 €).
-   • Wähle deinen 4-stelligen PIN-Code für die Schublade (0001–9999, Standard: 1234).
+   • Wähle deinen 4-stelligen PIN-Code für die Tresor-Klappe (0001–9999, Standard: 1234).
    • Optional: Trage einen vorhandenen Startbetrag in Euro ein.
    • Optional: Hinterlege deinen persönlichen ntfy-Kanalnamen (Topic) sowie die ntfy-Server-Adresse (Standard: http://ntfy.sh oder dein lokaler Heimserver).
 3. Klicke auf „Einrichtung abschließen & starten“ – alle Daten werden dauerhaft im EEPROM gespeichert und das normale Web-Dashboard öffnet sich.
@@ -39,76 +43,512 @@ Schritt 3: Smartphone-Benachrichtigungen (ntfy)
 3. Bedienungsanleitung am Gerät (OLED & Drehgeber)
 Beim Einschalten zeigt das Display für 5 Sekunden einen zufälligen Startbildschirm (Sparschwein, Tresor oder Maker-Zahnrad) mit dem ML-Logo unten rechts. Nach 30 Sekunden Inaktivität schaltet sich das Display automatisch ab – ein kurzer Dreh oder Klick weckt es sofort wieder auf.
 Durch Drehen wechselst du zwischen den 8 Menü-Ansichten (oben links wird die aktuelle Uhrzeit und oben rechts das Datum eingeblendet):
-1. GUTHABEN (Hauptansicht): Zeigt den aktuellen Gesamtbetrag in Euro, den Fortschrittsbalken sowie das Sparziel in Prozent. Ab 90 % Schubladen-Füllstand (Ultraschall HC-SR04) wechselt die Überschrift auf „VOLL!“ und es wird eine Push-Warnung gesendet.
+1. GUTHABEN (Hauptansicht): Zeigt den aktuellen Gesamtbetrag in Euro, den Fortschrittsbalken sowie das Sparziel in Prozent. Ab 90 % Tresor-Füllstand (Ultraschall HC-SR04) wechselt die Überschrift auf „VOLL!“ und es wird eine Push-Warnung gesendet.
 2. STATISTIK: Zeigt oben die Stückzahl der Münzen (2E, 1E, 50ct, 20ct, 10ct) und unten die Stückzahl der verbuchten Geldscheine (5E, 10E, 20E, 50E).
 3. SPARZIEL (3 Spar-Töpfe): Zeigt im Fokus-Modus den aktuell ausgewählten Spar-Topf mit Name, Cent-genauem Stand, Zielbetrag, Prozentwert und breitem Fortschrittsbalken an (ein Klick wechselt direkt zum nächsten aktiven Topf und aktualisiert die Status-LED). Im Auto-Split-Modus werden alle 3 Töpfe kompakt untereinander samt eigenem Mini-Fortschrittsbalken dargestellt.
 4. TÖNE: Klick schaltet die akustischen Signale dauerhaft AN oder AUS.
 5. LEEREN (Reset mit Schutzabfrage & PIN-Code): Klick öffnet die Sicherheitsabfrage („Wirklich löschen?“). Nach Wahl von [ JA ] und Eingabe deines 4-stelligen PIN-Codes werden Guthaben, Münz- & Schein-Statistik, Spar-Serie und Historie auf 0,00 € zurückgesetzt.
 6. WLAN-INFO: Zeigt http://spardose.local, die aktuelle IP-Adresse, die WLAN-Signalstärke in dBm inklusive 4-Ring-Fächersymbol sowie rechts ein Smartphone-Symbol mit Häkchen bei aktiver Browser-Verbindung.
-7. ENTRIEGELN (PIN-Code am Gerät): Klick startet die 4-stellige PIN-Eingabe. Bei richtiger PIN öffnet der SG90-Servo die Münzschublade für 10 Sekunden und sendet eine Push-Mitteilung.
+7. ENTRIEGELN (PIN-Code am Gerät): Klick startet die 4-stellige PIN-Eingabe. Bei richtiger PIN öffnet der SG90-Servo die Tresor-Klappe auf der Rückseite für 10 Sekunden und sendet eine Push-Mitteilung.
 8. QUEST (Spar-Spiel): Zeigt eine zufällige Tages-Sparaufgabe an. Ein Klick würfelt jederzeit eine neue Aufgabe.
 
 4. Bedienung über das Web-Dashboard & OTA-Updates
 Öffne im Browser http://spardose.local (oder die auf Seite 6 angezeigte IP-Adresse):
-• Datum, Guthaben, Prognose, Spar-Serie & Füllstand: Zeigt oben Live-Datum und Uhrzeit, das Guthaben, den Fortschrittsbalken, den prozentualen Füllstand der Schublade (inklusive rotem Warnbanner ab 90 %), die Sparziel-Prognose (Ø €/Tag & Zieldatum) sowie deine aktuelle Spar-Serie („Daily Streak“) in Tagen.
-• Monats-Sparziel & 6-Monats-Trend: Zeigt deinen Fortschritt für das persönliche Monats-Sparziel (Standard: 50,00 €) sowie ein 6-Monats-Balkendiagramm der monatlichen Einzahlungen (bleibt auch beim Leeren der Schublade erhalten).
-• Münz-Übersicht & Schein-Einwurf: Listet alle eingeworfenen Münzen sowie alle verbuchten Scheine (5 €, 10 €, 20 €, 50 €) mit Stückzahl auf und bietet vier Schnellwahl-Buttons (+ 5 €, + 10 €, + 20 €, + 50 €) zum Hinzufügen von Geldscheinen.
-• Letzte Einwürfe & CSV-/Excel-Export: Zeigt die letzten 10 Einwürfe mit Zeitstempel. Über den roten Button „Als CSV Datei speichern“ direkt darunter lädst du die Historie als Excel-kompatible .csv-Datei (spardose_historie.csv) herunter.
-• Einheitliche Button-Farben & Rückmeldung: Alle Bedienungs- und Aktions-Buttons sind Blau, alle Speicher-, Sicherungs- und Einzahlungs-Buttons Grün, alle CSV-Export- und Reset-Buttons Rot, der Passwort-Ändern-Button Pink und der Neustart-Button Lila gestaltet; beim Anklicken bestätigen die Buttons ihre Ausführung direkt auf der Schaltfläche (z. B. „Gespeichert ✓“).
-• Passwortgeschützte Einstellungen:
-  • Einstellungen entsperren: Alle Konfigurationsfelder sind durch dein im Setup festgelegtes Admin- / OTA-Passwort geschützt und werden erst nach Eingabe und Klick auf „Entsperren“ freigeschaltet.
-  • Startbetrag, Sparziel & Schubladen-PIN: Setze den aktuellen Kontostand manuell (z. B. nach einer Zählung), passe das Sparziel in Euro an oder lege einen neuen 4-stelligen PIN-Code (0001–9999) für die direkte Entriegelung am Gerät fest.
-  • Monats-Sparziel, Wechselgeld-Rechner & Entnahme: Lege dein persönliches Monats-Sparziel in Euro fest oder nutze den Wechselgeld-Rechner (Schein-Einwurf minus Entnahme), um Rückgeld bzw. Entnahmen passwortgeschützt vom Guthaben abzuziehen und als Minus-Buchung (z. B. -15,00 €) in Historie und CSV-Export zu protokollieren.
-  • Spar-Töpfe (Unterkonten) & Umbuchung: Verwalte bis zu 3 frei benennbare Spar-Töpfe (z. B. „Hauptziel“, „Technik & Hobby“, „Notgroschen“) mit jeweils eigenem Zielbetrag. Wähle wahlweise den Fokus-Modus (100 % jeder Einzahlung fließen in den ausgewählten Topf – direkt per Klick umschaltbar) oder den Split-Modus (automatische prozentuale Aufteilung jeder Einzahlung, z. B. 50 % / 30 % / 20 %). Guthaben lässt sich zudem jederzeit passwortgeschützt zwischen den drei Töpfen umbuchen (inkl. Protokollierung in Historie & CSV), und erreicht ein einzelner Topf 100 %, sendet die Spardose eine eigene Push-Benachrichtigung.
-  • ntfy-Kanal, ntfy-Server, Nachtruhe-Zeiten & NTP-Zeitserver anpassen: Ändere jederzeit den ntfy-Kanalnamen (Topic), die Adresse des ntfy-Servers (Standard: http://ntfy.sh oder dein eigener lokaler Server), den Nachtruhe-Zeitraum (von–bis Uhr, Standard: 22–7 Uhr) sowie die Adresse des NTP-Zeitservers (Standard: pool.ntp.org oder dein Router) über ihre eigenen Speicher-Buttons direkt im Browser – jede Änderung wird dauerhaft im EEPROM gesichert und per Push-Mitteilung bestätigt.
-  • Bedienung & Schublade: Schalte Piezo-Töne, Nachtruhe, ntfy-Push und die Status-LED (WS2812B) dauerhaft AN oder AUS, wähle über „LED: Gesamtziel / Aktiver Topf“, ob die LED den Gesamtfortschritt oder den Fortschritt des aktuell gewählten Topfes anzeigt, teste die Münz-Melodie über „Test-Ton“ oder lasse die LED über „LED-Test“ einmal die komplette Regenbogen-Farbskala durchlaufen, wecke das OLED-Display aus dem Standby über „Display aufwecken“ auf oder entriegle die Münzschublade per SG90-Servo über „Schublade öffnen (10s)“ (Notentriegelung bei Stromausfall: rechts hinten unten an der Gehäuseaußenseite durch das 2,5-mm-Loch das Ruderhorn mit einer Büroklammer nach vorne schieben).
-  • Backup & Wiederherstellung (JSON): Mit „Einstellungen sichern“ lädst du alle gespeicherten EEPROM-Einstellungen sowie deinen Kontostand, Münz-/Schein-Stückzahlen, Spar-Serie und Historie als Datei (spardose_pro_backup.json) herunter. Über „Wiederherstellen“ wählst du eine gesicherte .json-Datei aus und schreibst alle Daten zurück ins EEPROM.
-  • Admin / OTA Passwort ändern: Ändere direkt im Browser über den pinken Button „Passwort ändern“ dein gemeinsames Admin- und OTA-Passwort (4–31 Zeichen). Das neue Passwort wird sofort im EEPROM gespeichert, für ArduinoOTA sowie das direkte Browser-Update im laufenden Betrieb aktiviert und per ntfy-Push bestätigt.
-  • Spardose leeren, Zurücksetzen & Neustart: Über die roten Buttons kannst du die Spardose auf 0,00 € leeren („Spardose leeren“ – inklusive optionaler Nachfrage, ob der 6-Monats-Trend ebenfalls auf 0,00 € zurückgesetzt werden soll), ausschließlich die WLAN-Zugangsdaten löschen („WLAN zurücksetzen“ – öffnet beim Neustart wieder den Hotspot „Spardose-Setup“) oder über „Werkseinstellungen (Setup)“ alle Konfigurationen sowie den Kontostand zurücksetzen und den Setup-Assistenten erneut starten. Der lila Button „ESP neu starten“ startet den Wemos D1 Mini bei Bedarf sauber neu.
-  • Firmware-Update (.bin Datei) direkt im Browser: Über den blauen Button „Firmware-Update“ ganz unten in den entsperrten Einstellungen wählst du eine in der Arduino IDE exportierte .bin-Firmwaredatei (Sketch -> Kompilierte Binärdatei exportieren) direkt aus. Das Update wird im Hintergrund übertragen und der ESP8266 startet danach automatisch neu.
-• Kabellose Firmware-Updates (ArduinoOTA): Künftige Code-Anpassungen können außerdem direkt aus der Arduino IDE über Werkzeuge -> Port -> Netzwerk-Ports (spardose @ lokale IP) per WLAN hochgeladen werden (OTA-Passwort = dein im Setup festgelegtes bzw. im Browser geändertes Admin-Passwort).
-• Fußzeile (WLAN-Status, Easter-Egg & System-Diagnose): In der oberen Zeile der Fußzeile werden links die aktuelle WLAN-Empfangsstärke in Prozent und dBm inklusive farbigem 4-Balken-Symbol und rechts „Smarte Spardose Pro“ samt ML-Logo angezeigt; darunter stehen zentriert das π-Easter-Egg sowie die laufende System-Diagnose (Uptime, freier RAM und letzter Reset-Grund).
+• Hauptkarte & 3-Tab-Navigation: Oben bleiben Datum/Uhrzeit, Betriebsstatus, Guthaben, Gesamt-Fortschritt, Tresor-Füllstand, Prognose und Spar-Serie dauerhaft sichtbar; darunter wechselst du bequem zwischen „Übersicht“, „Statistik“ und „Einstellungen“.
+• Notentriegelung bei Stromausfall (20×20×20 cm Würfelgehäuse): Links an der rechten Elektronik-Abdeckung auf der Rückseite befindet sich ein 2,5-mm-Loch auf Höhe des Servos – schiebe dort mit einer Büroklammer das Ruderhorn zurück, um die linke Tresor-Klappe manuell zu öffnen.
+• Backup, Passwortwechsel & OTA-Updates: Im Tab „Einstellungen“ (mit deinem Admin-Passwort entsperren) kannst du JSON-Backups speichern/wiederherstellen, das Admin-/OTA-Passwort ändern, eine .bin-Firmware direkt im Browser hochladen oder kabellos aus der Arduino IDE (ArduinoOTA) flashen.
 
 5. Technischer Anschlussplan (Wemos D1 Mini / ESP8266)
+(Siehe auch den grafischen Verdrahtungsplan ganz unten auf dieser Seite.)
 
 A. Pin-Belegung am Wemos D1 Mini & Pegelwandler
-Bauteil	Pin am Bauteil	Ziel-Pin	Hinweis / Besonderheit
-1,3" OLED Display	VCC / GND	Wemos 3V3 / G	Stromversorgung (3,3V)
-1,3" OLED Display	SCL / SDA	Wemos D1 / D2	I2C Takt- und Datenleitung
-Drehgeber (KY-040)	+ / GND	Wemos 3V3 / G	Stromversorgung (3,3V)
-Drehgeber (KY-040)	CLK / DT / SW	D6 / D7 / D3	Drehrichtung A/B und Tastendruck
-Piezo-Buzzer	+ / -	Wemos D8 / G	PWM-Signal für Melodien & Jackpot-Sounds
-Pegelwandler (LV)	LV / GND	Wemos 3V3 / G	Referenzspannung 3,3V
-Pegelwandler (LV)	LV1 / LV2 / LV3	Wemos D5 / RX / TX	LV1 = Münzen, LV2 = Echo, LV3 = Servo (RX/TX nur bei USB-Upload abziehen)
-Pegelwandler (HV)	HV / GND	5V / GND	Referenzspannung 5V
-Münzprüfer	COIN (Weiß)	Pegelwandler HV1	Zusätzlich über 10 kOhm Widerstand an 5V (HV) (siehe Skizze unten)
-Münzprüfer	+12V / GND	12V Netzteil (+) / (-)	GND zwingend mit Wemos G verbinden!
-Ultraschall HC-SR04	VCC / GND	5V / G (GND)	Stromversorgung (5V)
-Ultraschall HC-SR04	TRIG / ECHO	D0 / Pegelwandler HV2	Füllstandsmessung (distEmptyCm = 12)
-SG90 Micro-Servo	Rot / Braun	5V / G (GND)	5V-Stromversorgung für Servo-Riegel
-SG90 Micro-Servo	Orange (Signal)	Pegelwandler HV3	Entkoppeltes 5V-Steuersignal (garantiert sauberen Boot-Vorgang an TX)
-WS2812B LED (1 Pixel)	DIN / 5V / GND	D4 / 5V / G	Fortschritts-LED rechts neben Display (Rot -> Grün, Gold-Blitz)
+• 1,3" OLED Display (SH1106): VCC an 3V3, GND an G, SCL an D1 (GPIO 5), SDA an D2 (GPIO 4)
+• Drehgeber (KY-040): + an 3V3, GND an G, CLK an D6 (GPIO 12), DT an D7 (GPIO 13), SW an D3 (GPIO 0)
+• Piezo-Buzzer (passiv): + an D8 (GPIO 15), - an G (GND)
+• Pegelwandler (LV – 3,3V Seite): LV an Wemos 3V3, GND an G, LV1 an D5, LV2 an RX (GPIO 3), LV3 an TX (GPIO 1)
+• Pegelwandler (HV – 5V Seite): HV an 5V, GND an G
+• Münzprüfer (12V DC): +12V / GND an 12V-Netzteil (GND mit Wemos G verbinden!), COIN (Weiß) an HV1 sowie über 10 kOhm Pullup-Widerstand an 5V (HV)
+• Ultraschall HC-SR04: VCC an 5V, GND an G, TRIG an D0 (GPIO 16), ECHO an HV2 (distEmptyCm = 17 für 20-cm-Würfel)
+• SG90 Micro-Servo: Rot an 5V, Braun an G, Orange (Signal) an HV3
+• WS2812B RGB-LED (1 Pixel): DIN über 330 Ohm an D4 (GPIO 2), 5V an 5V, GND an G
 
 B. Skizze: Pullup-Widerstand am Münzprüfer (COIN)
-Der 10 kOhm Pullup-Widerstand wird als Brücke zwischen dem weißen COIN-Kabel (HV1) und 5V (HV) eingelötet, damit das Signal im Ruhezustand sauber auf 5V liegt:
-
 5V (HV) o----[ 10 kOhm ]----+----o COIN (Weiß vom Münzprüfer)
                             |
                             +----o Pegelwandler HV1  --->  LV1 an Wemos D5
 
-C. Stromversorgung, Elko-Puffer & Schalterstellung am Münzprüfer
-• Spannungsversorgung: Der Münzprüfer benötigt 12V DC. Der Wemos D1 Mini, der Pegelwandler (HV), der Ultraschallsensor, die WS2812B-LED und der SG90-Servo werden über den 12V-auf-5V Step-Down-Wandler versorgt. Alle GND-Leitungen müssen miteinander verbunden sein.
-• Elko-Puffer am Step-Down-Wandler: Ein Elektrolyt-Kondensator (470 µF / 10V–16V) wird direkt parallel an den Ausgang des Step-Down-Wandlers gelötet (+ / langes Beinchen an OUT+ / 5V, - / weißer Streifen an OUT- / GND), um Anlaufstromspitzen des Servos abzufangen.
-• Münzprüfer-Einstellung: Schiebeschalter oben auf NO (Normally Open), Schiebeschalter unten auf FAST (20 ms) oder MEDIUM (50 ms).
-• Impulszuordnung (1 Impuls = 10 Cent): 10 ct = 1, 20 ct = 2, 50 ct = 5, 1 € = 10, 2 € = 20.
+C. Stromversorgung, Elko-Puffer & Münzprüfer-Programmierung
+• Spannungsversorgung & Elko: Der Münzprüfer arbeitet mit 12V DC. Ein Step-Down-Wandler (12V -> 5V) versorgt Wemos, Pegelwandler (HV), HC-SR04, WS2812B und SG90-Servo. Ein 470 µF / 10V–16V Elko parallel am 5V-Ausgang fängt Servo-Stromspitzen ab.
+• Münzprüfer-Schalter: Oben auf NO (Normally Open), unten auf FAST (20 ms) oder MEDIUM (50 ms).
+• Anlernen (1 Impuls = 10 ct): ADD+MINUS halten -> SET -> 5 Münzsorten -> H1..H5 = 8, F1..F5 = 15, P1=1 (10ct), P2=2 (20ct), P3=5 (50ct), P4=10 (1€), P5=20 (2€) -> SET halten bis A1 -> je 15 Münzen einwerfen.
 
-6. Münzprüfer (CH-926 / HX-916) auf Euro-Münzen programmieren
-1. Halte ADD und MINUS ca. 2 Sekunden gedrückt, bis A erscheint, drücke kurz SET (E erscheint), stelle 5 Münzsorten ein und drücke SET.
-2. Stelle nacheinander für alle 5 Münzsorten mit ADD/MINUS ein und bestätige jeden Wert mit SET:
-   • Münze 1 (10 ct): H1 = 8, P1 = 1, F1 = 15
-   • Münze 2 (20 ct): H2 = 8, P2 = 2, F2 = 15
-   • Münze 3 (50 ct): H3 = 8, P3 = 5, F3 = 15
-   • Münze 4 (1 €): H4 = 8, P4 = 10, F4 = 15
-   • Münze 5 (2 €): H5 = 8, P5 = 20, F5 = 15
-3. Halte SET ca. 2–3 Sekunden gedrückt, bis A1 erscheint, und wirf nacheinander jeweils 15 echte Münzen ein (A1 = 10 ct, A2 = 20 ct, A3 = 50 ct, A4 = 1 €, A5 = 2 €), bis das Display wieder auf 0 springt.
+)rawliteral";
+
+const char schaltplan_svg[] PROGMEM = R"rawliteral(
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1020" width="1400" height="1020" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b3d75"/>
+      <stop offset="50%" stop-color="#1358a5"/>
+      <stop offset="100%" stop-color="#0b3d75"/>
+    </linearGradient>
+    <linearGradient id="pcbBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d5ca8"/>
+      <stop offset="100%" stop-color="#083b70"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="1020" fill="#f8fafc"/>
+
+  <rect x="20" y="14" width="1360" height="46" rx="10" fill="url(#headerGrad)" filter="url(#shadow)"/>
+  <text x="700" y="44" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="700" letter-spacing="0.3">
+    Schaltplan &#8211; Smarte Spardose Pro (Wemos D1 Mini, M&#252;nzpr&#252;fer, OLED, Servo &amp; Ultraschall)
+  </text>
+
+  <!-- LEITUNGEN -->
+  <g fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 1. SCHWARZ: GND -->
+    <g stroke="#1e293b">
+      <path d="M 1175 635 L 1134 635 L 1134 655 L 1080 655"/>
+      <path d="M 1134 635 L 1134 395 L 1145 395"/>
+      <path d="M 815 655 L 775 655 L 775 685 L 265 685"/>
+      <path d="M 685 580 L 735 580 L 735 685"/>
+      <path d="M 815 440 L 790 440 L 790 685"/>
+      <path d="M 1030 440 L 1054 440 L 1054 565 L 790 565"/>
+      <path d="M 240 650 L 265 650 L 265 685"/>
+      <path d="M 240 480 L 265 480 L 265 650"/>
+      <path d="M 642 265 L 642 335 L 735 335 L 735 580"/>
+      <path d="M 876 265 L 876 335 L 735 335"/>
+      <path d="M 104 265 L 104 315 L 342 315 L 342 265"/>
+      <path d="M 342 315 L 342 335 L 265 335 L 265 480"/>
+    </g>
+
+    <!-- 2. ROT: 5V & 12V (HV geht sauber nach oben über y=350 zur 5V-Schiene, nicht mehr über HV2) -->
+    <g stroke="#dc2626">
+      <path d="M 1175 590 L 1122 590 L 1122 620 L 1080 620"/>
+      <path d="M 1122 590 L 1122 355 L 1145 355"/>
+      <path d="M 815 620 L 755 620 L 755 670 L 285 670"/>
+      <path d="M 685 605 L 755 605"/>
+      <path d="M 1030 410 L 1045 410 L 1045 294"/>
+      <path d="M 1045 350 L 755 350 L 755 605"/>
+      <path d="M 788 265 L 788 350"/>
+      <path d="M 240 390 L 285 390 L 285 670"/>
+      <path d="M 240 580 L 285 580"/>
+    </g>
+
+    <!-- 3. ORANGE: 3,3V (über y=354 geführt, liegt damit sauber ÜBER der Buzzer-Leitung y=365) -->
+    <g stroke="#ea580c">
+      <path d="M 495 605 L 315 605 L 315 295 L 68 295 L 68 265"/>
+      <path d="M 305 265 L 305 295"/>
+      <path d="M 495 605 L 470 605 L 470 354 L 800 354 L 800 410 L 815 410"/>
+    </g>
+
+    <!-- 4. GELB: SCL (D1) -->
+    <path d="M 140 265 L 140 345 L 718 345 L 718 480 L 685 480" stroke="#eab308"/>
+
+    <!-- 5. GRÜN: SDA (D2) -->
+    <path d="M 176 265 L 176 328 L 705 328 L 705 505 L 685 505" stroke="#16a34a"/>
+
+    <!-- 6. BLAU: Drehgeber & Buzzer -->
+    <g stroke="#2563eb">
+      <path d="M 379 265 L 379 530 L 495 530"/>
+      <path d="M 416 265 L 416 555 L 495 555"/>
+      <path d="M 453 265 L 453 380 L 695 380 L 695 530 L 685 530"/>
+      <path d="M 592 265 L 592 365 L 440 365 L 440 580 L 495 580"/>
+    </g>
+
+    <!-- 7. VIOLETT: WS2812B DIN (D4) -->
+    <path d="M 832 265 L 832 320 L 726 320 L 726 555 L 685 555" stroke="#9333ea"/>
+
+    <!-- 8. GRAU: COIN (HV1 -> D5) -->
+    <g stroke="#64748b">
+      <path d="M 1145 245 L 1072 245 L 1072 470 L 1030 470"/>
+      <path d="M 815 470 L 775 470 L 775 390 L 430 390 L 430 505 L 495 505"/>
+    </g>
+
+    <!-- 9. TÜRKIS: Ultraschall TRIG & ECHO -->
+    <g stroke="#0891b2">
+      <path d="M 240 420 L 405 420 L 405 480 L 495 480"/>
+      <path d="M 240 450 L 365 450 L 365 698 L 1045 698 L 1045 500 L 1030 500"/>
+      <path d="M 815 500 L 765 500 L 765 455 L 685 455"/>
+    </g>
+
+    <!-- 10. BRAUN: SG90 Servo (HV3 -> TX) -->
+    <g stroke="#b45309">
+      <path d="M 240 615 L 350 615 L 350 706 L 1062 706 L 1062 530 L 1030 530"/>
+      <path d="M 815 530 L 758 530 L 758 430 L 685 430"/>
+    </g>
+
+    <!-- Knotenpunkte -->
+    <g fill="#1e293b" stroke="none">
+      <circle cx="1134" cy="635" r="4"/>
+      <circle cx="775" cy="685" r="4"/>
+      <circle cx="735" cy="685" r="4"/>
+      <circle cx="790" cy="685" r="4"/>
+      <circle cx="265" cy="650" r="4"/>
+      <circle cx="342" cy="315" r="4"/>
+    </g>
+    <g fill="#dc2626" stroke="none">
+      <circle cx="1122" cy="590" r="4"/>
+      <circle cx="755" cy="605" r="4"/>
+      <circle cx="1045" cy="350" r="4"/>
+      <circle cx="788" cy="350" r="4"/>
+      <circle cx="285" cy="580" r="4"/>
+    </g>
+    <g fill="#ea580c" stroke="none">
+      <circle cx="315" cy="295" r="4"/>
+      <circle cx="470" cy="605" r="4"/>
+    </g>
+  </g>
+
+  <!-- 1. OLED DISPLAY -->
+  <g filter="url(#shadow)">
+    <rect x="25" y="76" width="205" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="40" y="86" width="175" height="26" rx="6" fill="#dbeafe"/>
+    <text x="127" y="104" text-anchor="middle" fill="#0b3d75" font-size="13.5" font-weight="700">1,3" OLED Display (I2C)</text>
+    <rect x="52" y="120" width="150" height="132" rx="6" fill="#1d4ed8"/>
+    <rect x="62" y="146" width="130" height="84" rx="3" fill="#020617"/>
+    <text x="127" y="182" text-anchor="middle" fill="#4ade80" font-size="16" font-weight="700">MartinMakes</text>
+    <text x="127" y="208" text-anchor="middle" fill="#4ade80" font-size="18" font-weight="700">Tech</text>
+    <text x="68" y="138" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">VCC</text>
+    <text x="104" y="138" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">GND</text>
+    <text x="140" y="138" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">SCL</text>
+    <text x="176" y="138" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">SDA</text>
+    <circle cx="68" cy="265" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="104" cy="265" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="140" cy="265" r="4.5" fill="#eab308" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="176" cy="265" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- 2. DREHGEBER KY-040 -->
+  <g filter="url(#shadow)">
+    <rect x="265" y="76" width="230" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="280" y="86" width="200" height="26" rx="6" fill="#dbeafe"/>
+    <text x="380" y="104" text-anchor="middle" fill="#0b3d75" font-size="13.5" font-weight="700">Drehgeber (KY-040)</text>
+    <rect x="292" y="122" width="176" height="126" rx="6" fill="#1e3a8a"/>
+    <rect x="335" y="132" width="90" height="82" rx="6" fill="#94a3b8"/>
+    <circle cx="380" cy="173" r="30" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+    <circle cx="380" cy="173" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="305" y="238" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">VCC</text>
+    <text x="342" y="238" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">GND</text>
+    <text x="379" y="238" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">CLK</text>
+    <text x="416" y="238" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">DT</text>
+    <text x="453" y="238" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">SW</text>
+    <circle cx="305" cy="265" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="342" cy="265" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="379" cy="265" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="416" cy="265" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="453" cy="265" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- 3. PIEZO-BUZZER -->
+  <g filter="url(#shadow)">
+    <rect x="532" y="76" width="170" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="546" y="86" width="142" height="26" rx="6" fill="#dbeafe"/>
+    <text x="617" y="104" text-anchor="middle" fill="#0b3d75" font-size="13.5" font-weight="700">Piezo-Buzzer</text>
+    <circle cx="617" cy="176" r="46" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+    <circle cx="617" cy="176" r="14" fill="#334155"/>
+    <circle cx="617" cy="176" r="6" fill="#0f172a"/>
+    <text x="592" y="242" text-anchor="middle" fill="#dc2626" font-size="16" font-weight="800">+</text>
+    <text x="642" y="242" text-anchor="middle" fill="#1e293b" font-size="18" font-weight="800">&#8722;</text>
+    <circle cx="592" cy="265" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="642" cy="265" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- 4. WS2812B LED -->
+  <g filter="url(#shadow)">
+    <rect x="738" y="76" width="188" height="196" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="752" y="86" width="160" height="26" rx="6" fill="#dbeafe"/>
+    <text x="832" y="104" text-anchor="middle" fill="#0b3d75" font-size="13.5" font-weight="700">WS2812B LED</text>
+    <rect x="772" y="122" width="120" height="126" rx="8" fill="#1e293b"/>
+    <rect x="802" y="142" width="60" height="60" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="832" cy="172" r="22" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+    <circle cx="832" cy="172" r="10" fill="#f59e0b"/>
+    <text x="788" y="236" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">5V</text>
+    <text x="832" y="236" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">DIN</text>
+    <text x="876" y="236" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">GND</text>
+    <circle cx="788" cy="265" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="832" cy="265" r="4.5" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="876" cy="265" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- 5. ULTRASCHALL HC-SR04 -->
+  <g filter="url(#shadow)">
+    <rect x="25" y="346" width="222" height="158" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="38" y="355" width="196" height="24" rx="6" fill="#dbeafe"/>
+    <text x="136" y="372" text-anchor="middle" fill="#0b3d75" font-size="13" font-weight="700">Ultraschall HC-SR04</text>
+    <rect x="38" y="386" width="160" height="106" rx="6" fill="#1d4ed8"/>
+    <circle cx="78" cy="439" r="28" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+    <circle cx="78" cy="439" r="18" fill="#334155"/>
+    <circle cx="148" cy="439" r="28" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+    <circle cx="148" cy="439" r="18" fill="#334155"/>
+    <text x="232" y="394" text-anchor="end" fill="#1e293b" font-size="10" font-weight="700">VCC</text>
+    <text x="232" y="424" text-anchor="end" fill="#1e293b" font-size="10" font-weight="700">TRIG</text>
+    <text x="232" y="454" text-anchor="end" fill="#1e293b" font-size="10" font-weight="700">ECHO</text>
+    <text x="232" y="484" text-anchor="end" fill="#1e293b" font-size="10" font-weight="700">GND</text>
+    <circle cx="240" cy="390" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="240" cy="420" r="4.5" fill="#0891b2" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="240" cy="450" r="4.5" fill="#0891b2" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="240" cy="480" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- 6. SG90 SERVO -->
+  <g filter="url(#shadow)">
+    <rect x="25" y="520" width="222" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="38" y="529" width="196" height="24" rx="6" fill="#dbeafe"/>
+    <text x="136" y="546" text-anchor="middle" fill="#0b3d75" font-size="13" font-weight="700">SG90 Servo (Schloss)</text>
+    <rect x="44" y="566" width="110" height="90" rx="6" fill="#2563eb"/>
+    <rect x="34" y="588" width="130" height="12" rx="2" fill="#1d4ed8"/>
+    <circle cx="128" cy="566" r="14" fill="#cbd5e1"/>
+    <rect x="116" y="556" width="52" height="8" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="232" y="584" text-anchor="end" fill="#dc2626" font-size="10" font-weight="700">5V (Rot)</text>
+    <text x="232" y="619" text-anchor="end" fill="#b45309" font-size="10" font-weight="700">SIG (Org)</text>
+    <text x="232" y="654" text-anchor="end" fill="#1e293b" font-size="10" font-weight="700">GND (Br)</text>
+    <circle cx="240" cy="580" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="240" cy="615" r="4.5" fill="#b45309" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="240" cy="650" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- 7. WEMOS D1 MINI -->
+  <g filter="url(#shadow)">
+    <rect x="495" y="392" width="190" height="236" rx="14" fill="url(#pcbBlue)" stroke="#082f49" stroke-width="2"/>
+    <rect x="518" y="398" width="144" height="32" rx="4" fill="#0f172a"/>
+    <path d="M 526 422 L 526 406 L 542 406 L 542 422 L 558 422 L 558 406 L 574 406 L 574 422 L 590 422 L 590 406 L 606 406" fill="none" stroke="#eab308" stroke-width="2.5"/>
+    <rect x="536" y="444" width="108" height="106" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+    <text x="590" y="492" text-anchor="middle" fill="#334155" font-size="13" font-weight="700">ESP8266</text>
+    <text x="590" y="512" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">Wemos D1</text>
+    <text x="590" y="582" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">Wemos</text>
+    <text x="590" y="606" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">D1 Mini</text>
+
+    <g fill="#ffffff" font-size="11" font-weight="700">
+      <text x="512" y="434">RST</text>
+      <text x="512" y="459">A0</text>
+      <text x="512" y="484">D0</text>
+      <text x="512" y="509">D5</text>
+      <text x="512" y="534">D6</text>
+      <text x="512" y="559">D7</text>
+      <text x="512" y="584">D8</text>
+      <text x="512" y="609">3V3</text>
+    </g>
+    <g fill="#ffffff" font-size="11" font-weight="700" text-anchor="end">
+      <text x="668" y="434">TX</text>
+      <text x="668" y="459">RX</text>
+      <text x="668" y="484">D1</text>
+      <text x="668" y="509">D2</text>
+      <text x="668" y="534">D3</text>
+      <text x="668" y="559">D4</text>
+      <text x="668" y="584">G</text>
+      <text x="668" y="609">5V</text>
+    </g>
+    <g stroke="#eab308" stroke-width="2">
+      <circle cx="495" cy="430" r="4.5" fill="#1e293b"/>
+      <circle cx="495" cy="455" r="4.5" fill="#1e293b"/>
+      <circle cx="495" cy="480" r="4.5" fill="#0891b2"/>
+      <circle cx="495" cy="505" r="4.5" fill="#64748b"/>
+      <circle cx="495" cy="530" r="4.5" fill="#2563eb"/>
+      <circle cx="495" cy="555" r="4.5" fill="#2563eb"/>
+      <circle cx="495" cy="580" r="4.5" fill="#2563eb"/>
+      <circle cx="495" cy="605" r="4.5" fill="#ea580c"/>
+      <circle cx="685" cy="430" r="4.5" fill="#b45309"/>
+      <circle cx="685" cy="455" r="4.5" fill="#0891b2"/>
+      <circle cx="685" cy="480" r="4.5" fill="#eab308"/>
+      <circle cx="685" cy="505" r="4.5" fill="#16a34a"/>
+      <circle cx="685" cy="530" r="4.5" fill="#2563eb"/>
+      <circle cx="685" cy="555" r="4.5" fill="#9333ea"/>
+      <circle cx="685" cy="580" r="4.5" fill="#1e293b"/>
+      <circle cx="685" cy="605" r="4.5" fill="#dc2626"/>
+    </g>
+  </g>
+
+  <!-- 8. PEGELWANDLER -->
+  <g filter="url(#shadow)">
+    <rect x="815" y="346" width="215" height="206" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="828" y="355" width="189" height="26" rx="6" fill="#dbeafe"/>
+    <text x="922" y="373" text-anchor="middle" fill="#0b3d75" font-size="13" font-weight="700">Pegelwandler (3,3V &#8596; 5V)</text>
+    <rect x="832" y="392" width="180" height="150" rx="6" fill="#1d4ed8"/>
+    <text x="922" y="472" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700">4-Kanal</text>
+    <g fill="#ffffff" font-size="10.5" font-weight="700">
+      <text x="844" y="414">LV</text>
+      <text x="844" y="444">GND</text>
+      <text x="844" y="474">LV1</text>
+      <text x="844" y="504">LV2</text>
+      <text x="844" y="534">LV3</text>
+    </g>
+    <g fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="end">
+      <text x="1000" y="414">HV</text>
+      <text x="1000" y="444">GND</text>
+      <text x="1000" y="474">HV1</text>
+      <text x="1000" y="504">HV2</text>
+      <text x="1000" y="534">HV3</text>
+    </g>
+    <circle cx="815" cy="410" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="815" cy="440" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="815" cy="470" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="815" cy="500" r="4.5" fill="#0891b2" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="815" cy="530" r="4.5" fill="#b45309" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="1030" cy="410" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="1030" cy="440" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="1030" cy="470" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="1030" cy="500" r="4.5" fill="#0891b2" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="1030" cy="530" r="4.5" fill="#b45309" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- 9. 10 kOhm PULL-UP WIDERSTAND (Links neben COIN-Leitung bei x=1045) -->
+  <g filter="url(#shadow)">
+    <rect x="915" y="160" width="165" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="997" y="180" text-anchor="middle" fill="#0b3d75" font-size="13" font-weight="700">10 k&#937; Pull-up</text>
+    <text x="997" y="196" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">5V (HV) &#8594; COIN</text>
+
+    <path d="M 1045 236 L 1045 222 L 1072 222 L 1072 245" fill="none" stroke="#64748b" stroke-width="3.2"/>
+    <circle cx="1072" cy="245" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+
+    <rect x="1035" y="236" width="20" height="58" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="1.8"/>
+    <line x1="1035" y1="248" x2="1055" y2="248" stroke="#78350f" stroke-width="3"/>
+    <line x1="1035" y1="260" x2="1055" y2="260" stroke="#1e293b" stroke-width="3"/>
+    <line x1="1035" y1="272" x2="1055" y2="272" stroke="#ea580c" stroke-width="3"/>
+    <line x1="1035" y1="284" x2="1055" y2="284" stroke="#eab308" stroke-width="3"/>
+
+    <circle cx="1045" cy="312" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+    <text x="1034" y="316" text-anchor="end" fill="#dc2626" font-size="10.5" font-weight="700">5V (HV)</text>
+  </g>
+
+  <!-- 10. MÜNZPRÜFER -->
+  <g filter="url(#shadow)">
+    <rect x="1145" y="76" width="230" height="390" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="1162" y="88" width="196" height="28" rx="6" fill="#dbeafe"/>
+    <text x="1260" y="107" text-anchor="middle" fill="#0b3d75" font-size="14" font-weight="700">M&#252;nzpr&#252;fer (CH-926)</text>
+    <rect x="1192" y="130" width="156" height="316" rx="10" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+    <rect x="1208" y="148" width="124" height="190" rx="8" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+    <ellipse cx="1270" cy="215" rx="34" ry="44" fill="#e2e8f0" stroke="#1e293b" stroke-width="3"/>
+    <rect x="1265" y="185" width="10" height="60" rx="3" fill="#0f172a"/>
+    <circle cx="1270" cy="285" r="7" fill="#22c55e"/>
+    <rect x="1224" y="356" width="92" height="68" rx="6" fill="#1e293b"/>
+    <text x="1270" y="394" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">COIN ACCEPTOR</text>
+    <rect x="1138" y="233" width="52" height="24" rx="4" fill="#64748b"/>
+    <text x="1164" y="249" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">COIN</text>
+    <rect x="1138" y="343" width="52" height="24" rx="4" fill="#dc2626"/>
+    <text x="1164" y="359" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">+12V</text>
+    <rect x="1138" y="383" width="52" height="24" rx="4" fill="#1e293b"/>
+    <text x="1164" y="399" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">GND</text>
+  </g>
+
+  <!-- 11. LM2596 + 470 µF -->
+  <g filter="url(#shadow)">
+    <rect x="815" y="576" width="265" height="106" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="838" y="586" width="220" height="64" rx="6" fill="#1d4ed8"/>
+    <circle cx="878" cy="618" r="18" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+    <text x="878" y="622" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">470&#181;F</text>
+    <rect x="914" y="598" width="44" height="40" rx="4" fill="#334155"/>
+    <text x="936" y="622" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">LM2596</text>
+    <rect x="974" y="604" width="24" height="28" rx="3" fill="#0284c7"/>
+    <circle cx="986" cy="612" r="4" fill="#eab308"/>
+    <text x="844" y="608" fill="#fca5a5" font-size="9.5" font-weight="700">5V+</text>
+    <text x="844" y="644" fill="#cbd5e1" font-size="9.5" font-weight="700">OUT-</text>
+    <text x="1052" y="608" text-anchor="end" fill="#fca5a5" font-size="9.5" font-weight="700">12V+</text>
+    <text x="1052" y="644" text-anchor="end" fill="#cbd5e1" font-size="9.5" font-weight="700">IN-</text>
+    <rect x="825" y="656" width="245" height="22" rx="6" fill="#fef08a" stroke="#eab308" stroke-width="1.2"/>
+    <text x="947" y="671" text-anchor="middle" fill="#713f12" font-size="11" font-weight="700">12V &#8594; 5V Step-Down (LM2596) + 470 &#181;F</text>
+    <circle cx="815" cy="620" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="815" cy="655" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="1080" cy="620" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="1080" cy="655" r="4.5" fill="#1e293b" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- 12. 12V NETZTEIL -->
+  <g filter="url(#shadow)">
+    <rect x="1175" y="546" width="200" height="128" rx="14" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <text x="1285" y="606" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">12V DC</text>
+    <text x="1285" y="630" text-anchor="middle" fill="#cbd5e1" font-size="15" font-weight="600">Netzteil</text>
+    <rect x="1165" y="578" width="54" height="24" rx="4" fill="#dc2626"/>
+  </g>
+
+  <!-- BOX 1: PIN-BELEGUNG -->
+  <g filter="url(#shadow)">
+    <rect x="20" y="726" width="535" height="278" rx="12" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+    <path d="M 20 738 Q 20 726 32 726 L 543 726 Q 555 726 555 738 L 555 762 L 20 762 Z" fill="#1e40af"/>
+    <text x="36" y="750" fill="#ffffff" font-size="15" font-weight="700">Pin-Belegung (Kurzfassung)</text>
+    <rect x="22" y="762" width="531" height="28" fill="#e2e8f0"/>
+    <text x="34" y="781" fill="#0f172a" font-size="12" font-weight="700">Bauteil</text>
+    <text x="195" y="781" fill="#0f172a" font-size="12" font-weight="700">Pin am Bauteil</text>
+    <text x="365" y="781" fill="#0f172a" font-size="12" font-weight="700">Ziel-Pin / Hinweis</text>
+    <g font-size="11.5" fill="#1e293b">
+      <line x1="20" y1="816" x2="555" y2="816" stroke="#cbd5e1"/>
+      <text x="34" y="808" font-weight="600">1,3" OLED (SH1106)</text>
+      <text x="195" y="808">VCC, GND, SCL, SDA</text>
+      <text x="365" y="808" font-weight="600">3V3, G, D1, D2</text>
+      <line x1="20" y1="842" x2="555" y2="842" stroke="#cbd5e1"/>
+      <text x="34" y="834" font-weight="600">Drehgeber (KY-040)</text>
+      <text x="195" y="834">VCC, GND, CLK, DT, SW</text>
+      <text x="365" y="834" font-weight="600">3V3, G, D6, D7, D3</text>
+      <line x1="20" y1="868" x2="555" y2="868" stroke="#cbd5e1"/>
+      <text x="34" y="860" font-weight="600">Piezo / WS2812B</text>
+      <text x="195" y="860">+ , &#8722; / DIN, 5V, GND</text>
+      <text x="365" y="860" font-weight="600">D8, G / D4, 5V, G</text>
+      <line x1="20" y1="894" x2="555" y2="894" stroke="#cbd5e1"/>
+      <text x="34" y="886" font-weight="600">Pegelwandler (LV)</text>
+      <text x="195" y="886">LV, GND, LV1, LV2, LV3</text>
+      <text x="365" y="886" font-weight="600">3V3, G, D5, RX, TX</text>
+      <line x1="20" y1="920" x2="555" y2="920" stroke="#cbd5e1"/>
+      <text x="34" y="912" font-weight="600">Pegelwandler (HV)</text>
+      <text x="195" y="912">HV, GND, HV1, HV2, HV3</text>
+      <text x="365" y="912" font-weight="600">5V, G, COIN, ECHO, Servo</text>
+      <line x1="20" y1="946" x2="555" y2="946" stroke="#cbd5e1"/>
+      <text x="34" y="938" font-weight="600">M&#252;nzpr&#252;fer (CH-926)</text>
+      <text x="195" y="938">COIN, +12V, GND</text>
+      <text x="365" y="938" font-weight="600">HV1 (+10k&#937; an 5V), 12V, G</text>
+      <line x1="20" y1="972" x2="555" y2="972" stroke="#cbd5e1"/>
+      <text x="34" y="964" font-weight="600">Ultraschall HC-SR04</text>
+      <text x="195" y="964">VCC, TRIG, ECHO, GND</text>
+      <text x="365" y="964" font-weight="600">5V, D0, HV2 (&#8594; RX), G</text>
+      <text x="34" y="991" font-weight="600">SG90 Servo (Schloss)</text>
+      <text x="195" y="991">VCC (Rot), SIG, GND</text>
+      <text x="365" y="991" font-weight="600">5V, HV3 (&#8594; TX), G</text>
+    </g>
+    <line x1="185" y1="762" x2="185" y2="1004" stroke="#cbd5e1"/>
+    <line x1="355" y1="762" x2="355" y2="1004" stroke="#cbd5e1"/>
+  </g>
+
+  <!-- BOX 2: WICHTIGE HINWEISE -->
+  <g filter="url(#shadow)">
+    <rect x="572" y="726" width="435" height="278" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <path d="M 572 738 Q 572 726 584 726 L 995 726 Q 1007 726 1007 738 L 1007 762 L 572 762 Z" fill="#15803d"/>
+    <text x="588" y="750" fill="#ffffff" font-size="15" font-weight="700">Wichtige Hinweise</text>
+    <g font-size="12" fill="#1e293b">
+      <circle cx="595" cy="788" r="9" fill="#22c55e"/><text x="595" y="792" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">&#10003;</text>
+      <text x="614" y="792">M&#252;nzpr&#252;fer: COIN an HV1 + 10 k&#937; Pull-up an 5V!</text>
+      <circle cx="595" cy="824" r="9" fill="#22c55e"/><text x="595" y="828" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">&#10003;</text>
+      <text x="614" y="828">Schalter am Pr&#252;fer: Oben NO, unten FAST/MEDIUM.</text>
+      <circle cx="595" cy="860" r="9" fill="#22c55e"/><text x="595" y="864" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">&#10003;</text>
+      <text x="614" y="864">USB-Upload: RX (Echo) &amp; TX (Servo) kurz abziehen!</text>
+      <circle cx="595" cy="896" r="9" fill="#22c55e"/><text x="595" y="900" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">&#10003;</text>
+      <text x="614" y="900">Elko-Puffer: 470 &#181;F parallel an 5V-Ausgang (LM2596).</text>
+      <circle cx="595" cy="932" r="9" fill="#22c55e"/><text x="595" y="936" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">&#10003;</text>
+      <text x="614" y="936">Step-Down: Vor dem Anschlie&#223;en auf 5,0 V stellen.</text>
+      <circle cx="595" cy="968" r="9" fill="#22c55e"/><text x="595" y="972" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">&#10003;</text>
+      <text x="614" y="972">Gemeinsame Masse: Alle GND-Leitungen verbinden!</text>
+    </g>
+  </g>
+
+  <!-- BOX 3: KABELFARBEN -->
+  <g filter="url(#shadow)">
+    <rect x="1024" y="726" width="356" height="278" rx="12" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+    <path d="M 1024 738 Q 1024 726 1036 726 L 1368 726 Q 1380 726 1380 738 L 1380 762 L 1024 762 Z" fill="#1e40af"/>
+    <text x="1040" y="750" fill="#ffffff" font-size="15" font-weight="700">Kabelfarben (Legende)</text>
+    <g font-size="11.5" font-weight="600" fill="#1e293b">
+      <line x1="1040" y1="782" x2="1095" y2="782" stroke="#dc2626" stroke-width="4"/><text x="1106" y="786">5V / 12V Versorgung</text>
+      <line x1="1040" y1="805" x2="1095" y2="805" stroke="#ea580c" stroke-width="4"/><text x="1106" y="809">3,3V Versorgung</text>
+      <line x1="1040" y1="828" x2="1095" y2="828" stroke="#1e293b" stroke-width="4"/><text x="1106" y="832">GND (Gemeinsame Masse)</text>
+      <line x1="1040" y1="851" x2="1095" y2="851" stroke="#eab308" stroke-width="4"/><text x="1106" y="855">I&#178;C &#8211; SCL (D1)</text>
+      <line x1="1040" y1="874" x2="1095" y2="874" stroke="#16a34a" stroke-width="4"/><text x="1106" y="878">I&#178;C &#8211; SDA (D2)</text>
+      <line x1="1040" y1="897" x2="1095" y2="897" stroke="#2563eb" stroke-width="4"/><text x="1106" y="901">Drehgeber &amp; Buzzer (D3, D6&#8211;D8)</text>
+      <line x1="1040" y1="920" x2="1095" y2="920" stroke="#9333ea" stroke-width="4"/><text x="1106" y="924">WS2812B &#8211; DIN (D4)</text>
+      <line x1="1040" y1="943" x2="1095" y2="943" stroke="#64748b" stroke-width="4"/><text x="1106" y="947">M&#252;nzsignal COIN (HV1 &#8594; D5)</text>
+      <line x1="1040" y1="966" x2="1095" y2="966" stroke="#0891b2" stroke-width="4"/><text x="1106" y="970">Ultraschall TRIG / ECHO</text>
+      <line x1="1040" y1="989" x2="1095" y2="989" stroke="#b45309" stroke-width="4"/><text x="1106" y="993">SG90 Servo Signal (HV3 &#8594; TX)</text>
+    </g>
+  </g>
+</svg>
 )rawliteral";
