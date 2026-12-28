@@ -1,6 +1,6 @@
 # 🐷 Smarte Spardose Pro (ESP8266)
 
-Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingeworfene Euro-Münzen über einen **programmierbaren elektronischen Münzprüfer** sowie Geldscheine über ein **Web-Dashboard** erfasst, dauerhaft im **EEPROM** speichert, auf einem **OLED-Display (1,3" SH1106)** darstellt, per **Drehencoder (KY-040)** bedient wird, die Schublade per **SG90-Servo & PIN-Code** verriegelt und Push-Benachrichtigungen (**ntfy**) versendet sowie OTA-Updates über ein Webdashboard ermöglicht.
+Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingeworfene Euro-Münzen über einen **programmierbaren elektronischen Münzprüfer** sowie Geldscheine über ein **Web-Dashboard** erfasst, dauerhaft im **EEPROM** speichert, auf einem **OLED-Display (1,3" SH1106)** darstellt, per **Drehencoder (KY-040)** bedient wird, die Tresor-Klappe per **SG90-Servo & PIN-Code** verriegelt und Push-Benachrichtigungen (**ntfy**) versendet sowie OTA-Updates über ein Web-Dashboard ermöglicht.
 
 ---
 
@@ -10,11 +10,11 @@ Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingewor
 * **Live-Kontostand, Sparziel-Prognose & Daily Streak:** Berechnung der täglichen Sparrate (`Ø €/Tag`), des voraussichtlichen Zieldatums, der Spar-Serie in Tagen sowie automatische Meilenstein-Feiern (`10 €` bis `500 €`) und Jackpot-Melodien bei 2-Euro-Münzen.
 * **Monats-Sparziel & 6-Monats-Balkendiagramm:** Überwacht dein monatliches Sparziel (Standard: `50,00 €`) mit eigenem Fortschrittsbalken und stellt die eingezahlten Beträge der letzten 6 Monate übersichtlich als Diagramm dar.
 * **Münz- & Schein-Zählung sowie Wechselgeld-Rechner:** Automatische Erkennung von `10 ct` bis `2 €` per Münzprüfer, 1-Klick-Erfassung von `5 €` bis `50 €` Scheinen sowie passwortgeschützter Wechselgeld-Rechner mit gezielter oder anteiliger Entnahme (`-€`) aus den Töpfen.
-* **Ultraschall-Füllstandsüberwachung & steuerbare Fortschritts-LED:** Misst den Füllstand der Münzschublade (`HC-SR04`) inklusive Voll-Warnung ab `90 %` sowie optischer Statusanzeige über eine `WS2812B`-RGB-LED (im Web-Dashboard dauerhaft schaltbar, wahlweise für **Gesamtziel** oder **Aktiven Topf**, inklusive Regenbogen-Farbtest).
-* **Smart-Lock mit PIN-Code & Notentriegelung:** Elektronische Schubladen-Verriegelung per `SG90`-Servo – Öffnung wahlweise über 4-stelligen PIN-Code am Gerät oder per Klick im Web-Dashboard für 10 Sekunden (inkl. mechanischer Notentriegelung von außen bei Stromausfall).
+* **Ultraschall-Füllstandsüberwachung & steuerbare Fortschritts-LED:** Misst den Füllstand der Tresor-Kammer (`HC-SR04`) inklusive Voll-Warnung ab `90 %` sowie optischer Statusanzeige über eine `WS2812B`-RGB-LED (im Web-Dashboard dauerhaft schaltbar, wahlweise für **Gesamtziel** oder **Aktiven Topf**, inklusive Regenbogen-Farbtest).
+* **Smart-Lock mit PIN-Code & Notentriegelung:** Elektronische Tresor-Verriegelung per `SG90`-Servo – Öffnung wahlweise über 4-stelligen PIN-Code am Gerät oder per Klick im Web-Dashboard für 10 Sekunden (inkl. mechanischer Notentriegelung von außen bei Stromausfall).
 * **8 OLED-Ansichten & Drehgeber-Steuerung:** Direktes Blättern durch Guthaben, Statistik, 3 Spar-Töpfe, Töne, PIN-geschütztes Leeren, WLAN-Info, PIN-Entriegelung und interaktives Spar-Spiel (*Daily Quest*).
 * **Zero-Hardcode Setup & JSON-Backup:** Alle Zugangsdaten, Passwörter, Spar-Töpfe und PIN werden bequem über einen Einrichtungs-Assistenten im Browser (`http://spardose.local`) konfiguriert und lassen sich komplett als JSON-Backup (`spardose_pro_backup.json`) sichern/wiederherstellen.
-* **Komfortable Verwaltung, integrierte Anleitung & OTA-Updates:** Passwortgeschützte Einstellungen inkl. **Admin-/OTA-Passwortänderung**, **WLAN-Reset**, **Werks-Reset**, **ESP-Neustart**, **CSV-Export** (`spardose_historie.csv`), direkt im Browser abrufbarer Bedienungsanleitung (`http://spardose.local/anleitung`) sowie kabellosem **Browser-Firmware-Update (`.bin`-Upload)** und **ArduinoOTA**.
+* **Komfortable Verwaltung, integrierte Anleitung & OTA-Updates:** Modernes 3-Tab-Web-Dashboard inkl. **Admin-/OTA-Passwortänderung**, **WLAN-Reset**, **Werks-Reset**, **ESP-Neustart**, **CSV-Export** (`spardose_historie.csv`), direkt im Browser abrufbarer Bedienungsanleitung samt Schaltplan (`http://spardose.local`) sowie kabellosem **Browser-Firmware-Update (`.bin`-Upload)** und **ArduinoOTA**.
 
 ---
 
@@ -45,12 +45,11 @@ Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingewor
 | **Pegelwandler (HV)** | HV / GND | `5V` / `GND` | Referenzspannung 5V |
 | **Münzprüfer** | COIN (Weiß) | Pegelwandler `HV1` | Zusätzlich über `10 kΩ` Pullup an `5V (HV)` |
 | **Münzprüfer** | `+12V` / GND | 12V Netzteil (`+`) / (`-`) | `GND` zwingend mit Wemos `G` verbinden |
-| **Ultraschall HC-SR04** | TRIG / ECHO | `D0` / Pegelwandler `HV2` | 5V-Versorgung (`distEmptyCm = 12`) |
+| **Ultraschall HC-SR04** | TRIG / ECHO | `D0` / Pegelwandler `HV2` | 5V-Versorgung (`distEmptyCm = 17` im 20-cm-Würfel) |
 | **SG90 Micro-Servo** | Signal (Orange) | Pegelwandler `HV3` | 5V-Versorgung; entkoppeltes Signal an `TX` |
 | **WS2812B LED** | DIN / 5V / GND | `D4` / `5V` / `G` | Fortschritts-LED rechts neben dem Display |
 
 ![Anschlussplan Smarte Spardose Pro](Anschlussplan.svg)
-
 
 ### Münzprüfer (`CH-926` / `HX-916`) auf Euro-Münzen programmieren
 * **Schalterstellung:** Oberer Schiebeschalter auf **`NO`** (*Normally Open*), unterer Schiebeschalter auf **`FAST` (20 ms)** oder **`MEDIUM` (50 ms)**.
@@ -72,7 +71,7 @@ Eine autarke, smarte Spardose für den **ESP8266** (Wemos D1 Mini), die eingewor
 
 ---
 
-## 🚀 Installation
+## 🚀 Installation & Ersteinrichtung
 
 Du musst den Quellcode **nicht** bearbeiten oder neu kompilieren. Alle Einstellungen (WLAN, API-Keys, Passwörter, Grenzwerte und `ntfy`-Push-Kanäle) werden nach dem Flashen bequem im Browser eingerichtet.
 
@@ -83,14 +82,12 @@ Du musst den Quellcode **nicht** bearbeiten oder neu kompilieren. Alle Einstellu
 
 ### Option 2: Fertige `.bin`-Datei herunterladen (für manuelles Flashen oder Browser-Update)
 Falls du die Firmware lieber manuell einspielen möchtest, kannst du die aktuellste `.bin`-Datei direkt aus dem zentralen Firmware-Ordner herunterladen:
-* 📥 **Direkt-Download:** (https://github.com/Martinmakestech/Smart-Pro-Flasher/raw/main/firmware/spardose.bin)
+* 📥 **Direkt-Download:** [spardose.bin herunterladen](https://github.com/MartinMakesTech/Smart-Pro-Flasher/raw/main/firmware/spardose.bin)
 
-2. WLAN & Basis-Setup durchführen
-
-Nach dem ersten Start spannt der ESP8266 für 3 Minuten ein eigenes offenes WLAN auf: Tuerklingel-Setup (ohne Passwort).
 ### Ersteinrichtung nach dem Flashen
-1. Verbinde dich nach dem Neustart mit dem offenen WLAN-Hotspot **`Spardose-Setup`** und hinterlege im Portal (`http://192.168.4.1`) dein 2,4-GHz-Heimnetz.
-2. Öffne anschließend **`http://spardose.local`** im Browser und durchlaufe den **Ersteinrichtungs-Assistenten** (Admin-/OTA-Passwort, Sparziel, Schubladen-PIN `0001–9999`, optional Startbetrag & `ntfy`-Kanal).
+1. Nach dem ersten Start spannt der ESP8266 für 3 Minuten ein eigenes offenes WLAN auf: **`Spardose-Setup`** (ohne Passwort).
+2. Verbinde dich mit diesem WLAN und hinterlege im Konfigurationsportal (`http://192.168.4.1`) dein 2,4-GHz-Heimnetz.
+3. Öffne anschließend **`http://spardose.local`** im Browser (oder die auf OLED-Seite 6 angezeigte IP-Adresse) und durchlaufe den **Ersteinrichtungs-Assistenten** (Admin-/OTA-Passwort, Sparziel, Tresor-PIN `0001–9999`, optional Startbetrag & `ntfy`-Kanal).
 
 ---
 
@@ -102,45 +99,46 @@ Nach dem ersten Start spannt der ESP8266 für 3 Minuten ein eigenes offenes WLAN
 
 | Seite | Titel | Funktion & Taster-Aktion (`Klick`) |
 | :--- | :--- | :--- |
-| **1** | **GUTHABEN / VOLL!** | Zeigt den aktuellen Gesamtbetrag in Euro, den Fortschrittsbalken sowie das Sparziel in Prozent (ab `90 %` Schubladen-Füllstand erscheint `VOLL!`). |
+| **1** | **GUTHABEN / VOLL!** | Zeigt den aktuellen Gesamtbetrag in Euro, den Fortschrittsbalken sowie das Sparziel in Prozent (ab `90 %` Tresor-Füllstand erscheint `VOLL!`). |
 | **2** | **STATISTIK** | Zeigt oben die Stückzahlen der eingeworfenen Münzen (`2E`, `1E`, `50ct`, `20ct`, `10ct`) und unten die Stückzahlen der verbuchten Geldscheine (`5E`–`50E`). |
 | **3** | **SPARZIEL** | Zeigt den aktiven Spar-Topf samt eigenem Fortschrittsbalken (bzw. alle 3 Töpfe im Auto-Split-Modus). **Klick:** Wechselt direkt zum nächsten aktiven Topf und aktualisiert die Status-LED. |
 | **4** | **TOENE** | **Klick:** Schaltet die akustischen Signale des Piezo-Buzzers dauerhaft `AN` oder `AUS`. |
 | **5** | **LEEREN** | **Klick:** Öffnet die Sicherheitsabfrage (*„Wirklich löschen?“*) mit anschließender 4-stelliger **PIN-Abfrage**, um Guthaben, Statistik, Serie und Historie auf `0,00 €` zurückzusetzen. |
+
 | **6** | **WLAN-INFO** | Zeigt `http://spardose.local`, die IP-Adresse, die WLAN-Signalstärke (`dBm`) samt Balkensymbol sowie ein Smartphone-Symbol bei aktiver Browser-Verbindung. |
-| **7** | **ENTRIEGELN** | **Klick:** Startet die 4-stellige **PIN-Eingabe**. Bei richtiger PIN öffnet der SG90-Servo die Münzschublade für 10 Sekunden und sendet eine Push-Mitteilung. |
+| **7** | **ENTRIEGELN** | **Klick:** Startet die 4-stellige **PIN-Eingabe**. Bei richtiger PIN öffnet der SG90-Servo die Tresor-Klappe für 10 Sekunden und sendet eine Push-Mitteilung. |
 | **8** | **QUEST** | Zeigt eine zufällige Tages-Sparaufgabe. **Klick:** Würfelt eine neue Sparaufgabe. |
 
 ### Im Web-Dashboard (`http://spardose.local`)
-* **Guthaben, Prognose, Streak & Schubladen-Füllstand:** Live-Kontostand, Gesamt-Fortschrittsbalken, Schubladen-Füllstand in Prozent (inkl. Warnbanner ab `90 %`), automatische Sparziel-Prognose (`Ø €/Tag` & Zieldatum) sowie deine aktuelle Spar-Serie (*Daily Streak*).
-* **Monats-Sparziel & 6-Monats-Trend:** Fortschrittsbalken für dein monatliches Sparziel sowie ein 6-Monats-Balkendiagramm der monatlichen Einzahlungen.
-* **Spar-Töpfe (Unterkonten):** Live-Fortschritt aller 3 Töpfe mit 1-Klick-Auswahl des aktiven Topfes.
-* **Münz-Übersicht, Schein-Einwurf & Historie:** Stückzahlen aller Münzen und Scheine, Schnell-Buttons (`+ 5 €`, `+ 10 €`, `+ 20 €`, `+ 50 €`), Historie der letzten 10 Buchungen sowie CSV-/Excel-Export (`spardose_historie.csv`).
-* **Einstellungen (Passwortgeschützt):**
-  * **Kontostand & Monatsziel:** Startbetrag manuell setzen, Monats-Sparziel anpassen oder 6-Monats-Trend zurücksetzen.
-  * **Spar-Töpfe & Umbuchung:** Namen, Zielbeträge und Prozentanteile der 3 Töpfe konfigurieren (`Fokus-Modus` vs. `Split-Modus`) sowie Guthaben zwischen den Töpfen umbuchen.
-  * **Wechselgeld-Rechner & Entnahme:** Berechnet die Netto-Einzahlung bei Scheinwechsel und verbucht Entnahmen gezielt aus einem Topf oder anteilig aus allen Töpfen.
-  * **Benachrichtigungen, PIN & Zeit:** Schubladen-PIN (`0001–9999`), `ntfy`-Kanal & -Server, Nachtruhe-Zeiten (Standard: `22–7 Uhr`) und NTP-Zeitserver anpassen.
-  * **Bedienung, LED & Schublade:** Ton, Nachtruhe, `ntfy`-Push, Status-LED (`AN`/`AUS` sowie Modus `Gesamtziel` vs. `Aktiver Topf`), Test-Ton, Regenbogen-LED-Test, OLED aufwecken und Schublade öffnen (`10s`).
-  * **Wartung, Anleitung & Backup:** JSON-Backup speichern (`spardose_pro_backup.json`) & wiederherstellen, Passwort ändern, Spardose leeren, WLAN zurücksetzen, Werkseinstellungen, ESP-Neustart, direktes `.bin`-Firmware-Update sowie vollständige Bedienungsanleitung im Browser (`http://spardose.local`).
+* **Hauptkarte (immer sichtbar):** Live-Datum & Uhrzeit, pulsierender Betriebsstatus (`BEREIT` / `TRESOR OFFEN` / `TRESOR FAST VOLL`), Live-Kontostand, Gesamt-Fortschrittsbalken, Tresor-Füllstand in Prozent (inkl. Warnbanner ab `90 %`), automatische Sparziel-Prognose (`Ø €/Tag` & Zieldatum) sowie deine aktuelle Spar-Serie (*Daily Streak*).
+* **Tab „Übersicht“:** Live-Fortschritt aller 3 Spar-Töpfe mit 1-Klick-Auswahl des aktiven Topfes, Schein-Einwurf (`+ 5 €`, `+ 10 €`, `+ 20 €`, `+ 50 €`) sowie Historie der letzten 10 Buchungen.
+* **Tab „Statistik“:** Monats-Sparziel samt 6-Monats-Balkendiagramm, Münz-Übersicht (`10 ct` bis `2 €`) sowie CSV-/Excel-Export (`spardose_historie.csv`).
+* **Tab „Einstellungen“ (passwortgeschützt):** Kontostand manuell setzen, Monats-Sparziel & 6-Monats-Trend verwalten, 3 Spar-Töpfe (`Fokus-Modus` vs. `Split-Modus`) & Topf-Umbuchungen, Wechselgeld-Rechner & Entnahme, Tresor-PIN (`0001–9999`), `ntfy`-Kanal & -Server, Nachtruhe-Zeiten, NTP-Server sowie Bedienung & 10-Sekunden-Tresor-Entriegelung mit Live-Countdown.
+* **Einzeiler-Footer & integrierte Anleitung:** Zeigt WLAN-Signalstärke (`dBm`), dynamisches Füllstands-Symbol (`%`), klickbaren mDNS-Link, Systemdiagnose (`Uptime`, freies `RAM`, `Reset-Grund`) sowie die vollständige Bedienungsanleitung samt Schaltplan (`/anleitung`).
 
-*(Mechanische Notentriegelung bei Stromausfall: Rechts hinten unten an der Gehäuseaußenseite durch das `2,5-mm`-Loch das Servo-Ruderhorn mit einer Büroklammer nach vorne schieben.)*
+*(Mechanische Notentriegelung bei Stromausfall: Links an der rechten Elektronik-Abdeckung auf der Rückseite durch das `2,5-mm`-Loch das Servo-Ruderhorn mit einer Büroklammer zurückschieben.)*
 
 ---
 
 ## 🔄 Kabellose Firmware-Updates (OTA & Browser)
 
 Künftige Updates lassen sich auf drei Wegen ohne USB-Kabel einspielen:
-1. **Direkt im Web-Dashboard:** In der Arduino IDE über **Sketch → Kompilierte Binärdatei exportieren** eine `.bin`-Datei erzeugen, im entsperrten Einstellungsbereich unten auf den blauen Button **„Firmware-Update“** klicken und die `.ino.bin`-Datei auswählen.
+1. **Direkt im Web-Dashboard:** In der Arduino IDE über **Sketch → Kompilierte Binärdatei exportieren** eine `.bin`-Datei erzeugen, im entsperrten Tab *Einstellungen* unten auf den blauen Button **„Firmware-Update“** klicken und die `.ino.bin`-Datei auswählen.
 2. **Über die Arduino IDE (ArduinoOTA):** Unter **Werkzeuge → Port → Netzwerk-Ports** (`spardose @ lokale IP`) auswählen und direkt flashen (Passwort = dein Admin-/OTA-Passwort).
 3. **Über das WiFiManager-Portal (`http://192.168.4.1`):** Falls der Hotspot `Spardose-Setup` aktiv ist, lässt sich dort unter **„Update“** ebenfalls eine `.bin`-Datei hochladen.
 
 ---
 
-## 🔒 Datenschutz, Sicherheit & Unterstützung
+## 🔒 Datenschutz, Sicherheit & Systemverwaltung
 
 * Alle Zugangsdaten (WLAN, Admin-Passwort, PIN-Code, `ntfy`-Kanal) sowie dein Kontostand, deine Spar-Töpfe und Buchungen werden ausschließlich lokal im **EEPROM** deines ESP8266 gespeichert.
-* Über den Button **„Einstellungen sichern“** kannst du deine gesamte Konfiguration jederzeit als `spardose_pro_backup.json` sichern und bei Bedarf wiederherstellen.
+* Über den Button **„Einstellungen sichern“** im entsperrten Tab *Einstellungen* kannst du deine gesamte Konfiguration jederzeit als `spardose_pro_backup.json` sichern und über **„Wiederherstellen“** wieder einspielen.
+* Im entsperrten Einstellungsbereich stehen dir zudem folgende Verwaltungsfunktionen zur Verfügung:
+  * **Admin / OTA Passwort ändern:** Aktualisiert das Passwort sofort im EEPROM und für kabellose OTA-Updates.
+  * **WLAN zurücksetzen:** Löscht die gespeicherten WLAN-Zugangsdaten und startet den Hotspot `Spardose-Setup` erneut.
+  * **Werkseinstellungen (Setup):** Setzt die Konfiguration sowie den Kontostand auf Werkseinstellungen zurück und startet den Einrichtungs-Assistenten neu.
+  * **ESP neu starten:** Führt einen sauberen Neustart des ESP8266 aus.
+  * **Firmware-Update:** Spielt eine kompilierte `.bin`-Datei direkt aus dem Browser heraus ein.
 
 ---
 
@@ -148,24 +146,23 @@ Künftige Updates lassen sich auf drei Wegen ohne USB-Kabel einspielen:
 
 Wenn dir dieses Projekt gefällt, du es erfolgreich nachgebaut hast und meine Arbeit freiwillig mit einem Kaffee oder etwas Filament unterstützen möchtest, freue ich mich sehr darüber:
 
-[![GitHub Sponsors – Kaffee spendieren](https://img.shields.io/badge/GitHub%20Sponsors-Kaffee%20spendieren-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Martinmakestech)
-
+[![GitHub Sponsors – Kaffee spendieren](https://img.shields.io/badge/GitHub%20Sponsors-Kaffee%20spendieren-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/MartinMakesTech)
 ---
 
 ## 🖨️ 3D-Druck-Gehäuse (OpenSCAD)
 
-Für die **Smarte Spardose Pro** steht ein mehrteiliges, passgenaues **3D-Druck-Gehäuse** (`175 × 155 × 215 mm`, `3,0 mm` Wandstärke, `6,0 mm` Außenkanten-Rundung) in **OpenSCAD** zur Verfügung *(stelle sicher, dass **`martin_logo.svg`** beim Rendern im selben Ordner liegt)*:
+Für die **Smarte Spardose Pro** steht ein modernes, allseitig abgerundetes **20 × 20 × 20 cm Design-Würfel-Gehäuse** (`3,2 mm` Wandstärke, `10,0 mm` Ecken- und Kantenradius) in **OpenSCAD** zur Verfügung *(stelle sicher, dass **`martin_logo.svg`** beim Rendern im selben Ordner liegt)*:
 
-* **Hauptgehäuse (`spardose_hauptgehaeuse.scad`):**
-  * **Linke Kammer (Fallschacht):** Frontausschnitt (`48 × 105 mm`) samt `M4`-Verstärkungsbuchsen für den elektronischen Münzprüfer (`CH-926` / `HX-916`), daneben ein senkrechter **Geldschein-Einwurfschlitz** (`3,2 × 72 mm`), darunter komplett offen zur Schublade sowie eine auf `135 mm` Höhe angebrachte Einschubhalterung für den **HC-SR04 Ultraschallsensor**.
-  * **Rechte Kammer (Elektronikfach):** Getrenntes Elektronikfach oberhalb der Schublade (`z = 78 mm`) mit Sichtfenster (`30,5 × 16,5 mm`) und `M2.5`-Schraubdomen für das **1,3" OLED-Display**, `5,2-mm`-Bohrung für die **WS2812B-Status-LED**, `7,2-mm`-Bohrung für den **KY-040 Drehencoder**, Haltering + `3-mm`-Schallöffnung für den **12-mm-Piezo-Buzzer**, Einsteck-Ausschnitt (`12,6 × 23,2 mm`) im Zwischenboden für den stehenden **SG90-Servo** sowie einer versteckten `2,5-mm`-Notentriegelungsbohrung an der rechten Außenseite.
-* **Große Münzschublade (`spardose_schublade.scad`):**
-  * Passgenaue Schublade (`167 × 147 × 68 mm`) über die gesamte Gehäusebreite mit glatt bündiger Frontplatte, mittigem Griff (`30 × 10 × 10 mm`), geprägtem Front-Logo (`martin_logo.svg`, `0,8 mm` Tiefe) und einer **Verriegelungstasche** innen rechts, in die das waagerechte Ruderhorn des SG90-Servos eingreift.
-* **Zweiteilige Rückwand (`spardose_rueckwand.scad`):**
-  * Wird jeweils einmal mit `seite = "links"` und einmal mit `seite = "rechts"` gerendert (`87,5 × 137 mm`), schließt das obere Elektronik- und Münzprüferfach mit `8× M3`-Schrauben ab und verfügt über Lüftungsschlitze oben, eine `12-mm`-Kabeldurchführung unten sowie ein zentriertes Rückseiten-Logo (`martin_logo.svg`).
-* **Druckempfehlung:**
-  * **Material:** **PLA+** oder **PETG**
-  * **Einstellungen:** `0,20 mm` Schichthöhe, `15–20 %` Infill, `3` Wandlinien – alle Teile sind für den liegenden Druck optimiert (für die kleine Verriegelungstasche innen in der Schublade empfiehlt sich ein punktueller Support).
+* **Würfel-Hauptgehäuse (`spardose_cube_body.scad`):**
+  * **Linke Kassen-Kammer:** Frontausschnitt (`48 × 105 mm`) samt `M4`-Verstärkungsbuchsen für den elektronischen Münzprüfer (`CH-926` / `HX-916`), daneben ein senkrechter **Geldschein-Einwurfschlitz** (`3,4 × 74 mm`) mit Einwurf-Fase und `€`-Gravur, eine oben an der Decke integrierte Einschubhalterung für den **HC-SR04 Ultraschallsensor** (`distEmptyCm = 17` im Sketch) sowie unten links zwei Scharnier-Laschen.
+  * **Rechte Elektronik-Kammer (hermetisch getrennt):** Umlaufend `45°`-angefaster Sichtrahmen (Bezel) samt `M2.5`-Schraubdomen und Führungsstegen für das **1,3" OLED-Display**, `5,2-mm`-Bohrung für die **WS2812B-RGB-LED**, `7,2-mm`-Bohrung mit Ringgravur für den **KY-040 Drehencoder**, `3`-Schlitz-Schallgitter samt Klemmring für den **12-mm-Piezo-Buzzer**, eine Konsole für den **SG90-Servo** an der Trennwand sowie `4× M3`-Befestigungslaschen für die Elektronik-Abdeckung.
+  * **Optimiert für den supportfreien Druck:** Alle inneren Halterungen, Schraublaschen und Scharniere besitzen `45°`-Druckschrägen nach vorne, sodass das gesamte Hauptgehäuse flach auf der Vorderseite (`Y = 0`) liegend **ohne Stützstrukturen** gedruckt werden kann.
+* **Zweiteilige Rückwand (`spardose_cube_back.scad`):**
+  * **Linke Tresor-Klappe (`part = "klappe"`):** Wird unten über einen `3-mm`-Metallstift (oder abgesägte M3-Gewindestange, von der Elektronikseite aus eingeschoben) eingehängt, oben rechts über die Verriegelungsöse vom SG90-Servo verschlossen und trägt außen eine Griffmulde sowie dein erhabenes Logo (`martin_logo.svg`) und den Projektnamen **„Smarte Spardose Pro“** (`0,8 mm` Relief für 2-Farben-Druck).
+  * **Rechte Elektronik-Abdeckung (`part = "elektronik"`):** Verschließt die Elektronik-Kammer dauerhaft mit `4× M3`-Schrauben und verfügt über eine `12-mm`-Kabeldurchführung, Lüftungsschlitze sowie das versteckte `2,5-mm`-Notentriegelungsloch.
+* **Druckempfehlungen (z. B. Bambu Lab A1):**
+  * **Material & Einstellungen:** **PETG** oder **PLA+**, `0,4 mm` Nozzle, `0,20 mm` Schichthöhe, `2–3` Wandlinien, `15 %` Gyroid-Infill, **keine Stützstrukturen (Supports)** erforderlich.
+  * **Verbrauch & Druckzeit:** Ca. **800–855 g PETG** insgesamt (Hauptgehäuse ca. `710 g` / ~12,5 Std. liegend auf der Vorderseite; beide Rückwände zusammen ca. `115 g` / ~1,8 Std. mit optionalem Farbwechsel bei `3,40 mm` Schichthöhe).
 
 ---
 
